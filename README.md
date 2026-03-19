@@ -4,7 +4,7 @@
 
 An interactive, browser-based visualizer for classic Data Structures & Algorithms, themed around Eid Al-Fitr. Built as a gift to the CS community for the occasion.
 
-**[▶ Live Demo](https://omar.github.io/DSAEidFitr)**
+**[▶ Live Demo](https://omark338.github.io/DSAEidFitr/)**
 
 ---
 
