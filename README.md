@@ -85,6 +85,6 @@ This project follows a consistent personal style:
 
 ## Author
 
-**Omar** — CS Student & Indie Developer, Egypt 🇪🇬
+**Omar**: CS Student & Indie Developer, Egypt 🇪🇬
 
 عيد مبارك 🌙🍪
