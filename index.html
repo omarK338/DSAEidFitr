@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍪 Eid Algorithm Visualizer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ── Stars Background ── -->
+    <canvas id="StarsCanvas"></canvas>
+
+    <!-- ── Header ── -->
+    <header>
+        <span class="Crescent">🌙</span>
+        <h1>🍪 Eid Algorithm Visualizer</h1>
+        <p>// كل عام وأنتم بخير — بلغة المبرمجين</p>
+    </header>
+
+    <!-- ── Tab Buttons ── -->
+    <nav class="TabsRow">
+        <button class="TabBtn Active" onclick="App.SwitchTab('stack', this)">📦 Stack — علبة الكحك</button>
+        <button class="TabBtn"        onclick="App.SwitchTab('queue', this)">🚶 Queue — طابور العيد</button>
+        <button class="TabBtn"        onclick="App.SwitchTab('sort',  this)">🔀 Sorting — ترتيب الكحك</button>
+    </nav>
+
+    <!-- ── Main Content ── -->
+    <main>
+
+        <!-- ══ Stack Panel ══ -->
+        <section id="Panel-stack" class="Panel Active">
+            <div class="SectionTitle">
+                <h2>📦 علبة الكحك — Stack</h2>
+                <p>LIFO: آخر كحكة دخلت = أول كحكة بتتأكل</p>
+            </div>
+
+            <div class="LogBox" id="Stack-Log">جاهز... اعمل Push لتحط كحكة! 🍪</div>
+
+            <div class="ControlsRow">
+                <button class="Btn BtnPush"  onclick="StackController.Push()">🍪 Push — حط كحكة</button>
+                <button class="Btn BtnPop"   onclick="StackController.Pop()">😋 Pop — اتفضل</button>
+                <button class="Btn BtnPeek"  onclick="StackController.Peek()">👀 Peek — بص بس</button>
+                <button class="Btn BtnReset" onclick="StackController.Reset()">↩ Reset</button>
+            </div>
+
+            <p class="SizeLabel" id="Stack-SizeLabel">الحجم: 0</p>
+
+            <div class="StackWrapper" id="Stack-Wrapper">
+                <div class="StackBase"></div>
+            </div>
+        </section>
+
+        <!-- ══ Queue Panel ══ -->
+        <section id="Panel-queue" class="Panel">
+            <div class="SectionTitle">
+                <h2>🚶 طابور العيد — Queue</h2>
+                <p>FIFO: أول كحكة دخلت = أول كحكة بتتوزع</p>
+            </div>
+
+            <div class="LogBox" id="Queue-Log">الطابور فاضي — ابدأ الـ Enqueue! 🕌</div>
+
+            <div class="ControlsRow">
+                <button class="Btn BtnEnqueue" onclick="QueueController.Enqueue()">🍪 Enqueue — اتفضل اتفضل</button>
+                <button class="Btn BtnDequeue" onclick="QueueController.Dequeue()">✋ Dequeue — يلا تقدم</button>
+                <button class="Btn BtnReset"   onclick="QueueController.Reset()">↩ Reset</button>
+            </div>
+
+            <div class="QueueTrack" id="Queue-Track">
+                <span class="QueueEmpty">الطابور فاضي 🕌</span>
+            </div>
+
+            <div class="QueueEnds" id="Queue-Ends">
+                <span>Front →</span>
+                <span>← Rear</span>
+            </div>
+        </section>
+
+        <!-- ══ Sort Panel ══ -->
+        <section id="Panel-sort" class="Panel">
+            <div class="SectionTitle">
+                <h2>🔀 ترتيب الكحك — Sorting</h2>
+                <p>شوف الـ Algorithm وهو بيرتب الكحكات من الأصغر للأكبر</p>
+            </div>
+
+            <div class="LogBox" id="Sort-Log">اختار الـ Algorithm واضغط Sort! 🍪</div>
+
+            <div class="ControlsRow">
+                <select class="AlgoSelect" id="Algo-Select">
+                    <option value="bubble">Bubble Sort 🫧</option>
+                    <option value="selection">Selection Sort 🎯</option>
+                    <option value="insertion">Insertion Sort 🃏</option>
+                </select>
+                <button class="Btn BtnSort"    id="Sort-Btn"    onclick="SortController.Start()">▶ ابدأ الترتيب</button>
+                <button class="Btn BtnShuffle" id="Shuffle-Btn" onclick="SortController.Shuffle()">🔀 خلط</button>
+            </div>
+
+            <div class="SortArena">
+                <div class="BarsContainer" id="Bars-Container"></div>
+                <div class="SortLegend">
+                    <div class="LegendItem"><div class="LegendDot Normal"></div>عادي</div>
+                    <div class="LegendItem"><div class="LegendDot Comparing"></div>بقارن</div>
+                    <div class="LegendItem"><div class="LegendDot Swapping"></div>بيتبدل</div>
+                    <div class="LegendItem"><div class="LegendDot Sorted"></div>في مكانه ✓</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ── Footer ── -->
+    <footer>
+        Made with ❤️ &amp; 🍪 by <span class="AuthorName">Omar</span> — كل عام وأنتم بخير
+    </footer>
+
+    <!-- ── Scripts ── -->
+    <script src="js/Stars.js"></script>
+    <script src="js/Stack.js"></script>
+    <script src="js/Queue.js"></script>
+    <script src="js/Sort.js"></script>
+    <script src="js/App.js"></script>
+
+</body>
+</html>
